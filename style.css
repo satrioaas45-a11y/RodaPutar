@@ -1,0 +1,225 @@
+:root {
+    --wheel-size: 320px;
+    --primary-bg: #0f172a;
+    --button-bg: #3b82f6;
+    --button-hover: #2563eb;
+    --fast-bg: #f59e0b;
+    --fast-hover: #d97706;
+}
+
+@media (min-width: 768px) {
+    :root {
+        --wheel-size: 450px;
+    }
+}
+
+body {
+    margin: 0;
+    padding: 3rem 0; /* Memberikan ruang di atas dan bawah agar nyaman di-scroll */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start; /* Berubah agar elemen mengalir ke bawah */
+    min-height: 100vh;
+    background-color: var(--primary-bg);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white;
+    /* overflow: hidden; Dihapus agar website bisa digeser ke bawah */
+    overflow-y: auto; 
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 2rem;
+    z-index: 10;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 2rem;
+    text-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+}
+
+.wheel-container {
+    position: relative;
+    width: var(--wheel-size);
+    height: var(--wheel-size);
+    margin-bottom: 2rem;
+    filter: drop-shadow(0 0 25px rgba(255, 255, 255, 0.15));
+}
+
+.indicator {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 25px solid #ffff;
+    z-index: 10;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5));
+}
+
+.wheel {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 8px solid #1e293b;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.5), 0 0 30px rgba(59, 130, 246, 0.3);
+}
+
+.wheel-segments, .wheel-text-container {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    position: absolute;
+}
+
+.segment-text {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform-origin: 0 0;
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: #fff;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+}
+
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 10;
+    width: 100%;
+    max-width: 250px;
+}
+
+.spin-btn, .fast-btn {
+    color: white;
+    border: none;
+    padding: 15px 20px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    width: 100%;
+}
+
+.spin-btn { background-color: var(--button-bg); box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4); }
+.spin-btn:hover:not(:disabled) { background-color: var(--button-hover); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6); }
+
+.fast-btn { background-color: var(--fast-bg); box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4); }
+.fast-btn:hover:not(:disabled) { background-color: var(--fast-hover); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(245, 158, 11, 0.6); }
+
+.spin-btn:disabled, .fast-btn:disabled {
+    background-color: #475569;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: translateY(0);
+    opacity: 0.6;
+}
+
+/* AREA PENGATURAN BARU */
+.settings-container {
+    margin-top: 3rem;
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+.settings-container h2 { margin-top: 0; font-size: 1.4rem; color: #fbbf24; }
+.settings-container p { font-size: 0.9rem; color: #94a3b8; margin-bottom: 20px; }
+
+.segment-input-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    align-items: center;
+}
+
+.segment-input-row input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #475569;
+    background: #0f172a;
+    color: white;
+    font-size: 1rem;
+    outline: none;
+    transition: border 0.3s ease;
+}
+
+.segment-input-row input:focus { border-color: #3b82f6; }
+
+.delete-btn {
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.delete-btn:hover { background: #dc2626; }
+
+.add-btn {
+    background: #10b981;
+    color: white;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: background 0.3s;
+}
+
+.add-btn:hover { background: #059669; }
+
+/* Modal & Konfeti */
+.result-display {
+    position: fixed; /* Ganti absolute ke fixed agar modal tetap di tengah layar meskipun halaman di-scroll */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: rgba(15, 23, 42, 0.95);
+    padding: 20px 40px;
+    border-radius: 15px;
+    border: 2px solid #3b82f6;
+    text-align: center;
+    z-index: 100;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 40px rgba(59, 130, 246, 0.4);
+}
+
+.result-display.show { transform: translate(-50%, -50%) scale(1); }
+.result-display h2 { margin: 0 0 10px 0; color: #fbbf24; }
+.close-btn { margin-top: 15px; background: #ef4444; color: white; border: none; padding: 8px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+
+.confetti-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; overflow: hidden; }
+.confetti-piece { position: absolute; width: 10px; height: 10px; background: #f00; animation: fall linear forwards; }
+
+@keyframes fall {
+    0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Spin Wheel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="header">
+        <h1>Biarkan Roda Memilih</h1>
+        <p>Putar roda dan biarkan keberuntungan menentukan pilihanmu.</p>
+    </div>
+
+    <div class="wheel-container">
+        <div class="indicator"></div>
+        <div class="wheel" id="wheel">
+            <div class="wheel-segments" id="wheel-segments"></div>
+            <div class="wheel-text-container" id="wheel-text"></div>
+        </div>
+    </div>
+
+    <div class="action-buttons">
+        <button class="spin-btn" id="spin-btn">Putar Sekarang</button>
+        <button class="fast-btn" id="fast-btn" disabled>Cepat ⚡</button>
+    </div>
+
+    <div class="settings-container">
+        <h2>Sesuaikan Roda Pilihanmu</h2>
+        <p>Ubah teks di bawah ini, atau tambah/hapus kotak sesuai keinginanmu.</p>
+        <div id="segment-inputs">
+            </div>
+        <button id="add-segment-btn" class="add-btn">+ Tambah Kotak</button>
+    </div>
+
+    <div class="result-display" id="result-display">
+        <h2>Hasil!</h2>
+        <p id="result-text">Dipilih secara acak oleh roda.</p>
+        <button class="close-btn" id="close-btn">Tutup</button>
+    </div>
+
+    <div id="confetti-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
